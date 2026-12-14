@@ -215,7 +215,7 @@ def layout(page, title, description, body):
       </div>
     </div>
     <div class="foot-bottom">
-      <p class="concept" style="margin:0">Sương is a fictional café. This is a concept site, designed and built by Bao in Toronto. <a href="https://github.com/xbaox/suong-cafe">Want one for your business?</a></p>
+      <p class="concept" style="margin:0">Sương is a fictional café. This is a concept site, designed and built by Bao in Toronto. Want one for your business? <a href="mailto:zabaonguen03@gmail.com?subject=Website%20for%20my%20business">zabaonguen03@gmail.com</a></p>
       <p style="margin:0">Photos: Unsplash photographers, credited in the repository.</p>
     </div>
   </div>
