@@ -581,7 +581,20 @@ p { margin: 0 0 1em; }
   display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: space-between; font-size: 0.8rem; color: rgba(244, 236, 223, 0.55);
 }
 .concept { color: rgba(244, 236, 223, 0.78); }
-.concept a { border-bottom: 1px solid rgba(244,236,223,.3); }
+.copy-mail { position: relative; display: inline-flex; align-items: center; gap: 0.5em; margin: 0; padding: 6px 0; border: 0; background: none; color: var(--paper); font: inherit; cursor: pointer; }
+.copy-mail span { border-bottom: 1px solid rgba(244, 236, 223, 0.4); user-select: text; -webkit-user-select: text; }
+.copy-mail svg { flex: none; width: 1.25em; height: 1.25em; overflow: visible; fill: none; stroke: var(--milk); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.copy-mail path, .copy-mail rect { transition: transform 0.3s, opacity 0.2s; }
+.copy-mail .tick { stroke-width: 2.4; opacity: 0; }
+.copy-mail.is-copied .back, .copy-mail.is-copied .front { opacity: 0; }
+.copy-mail.is-copied .tick { opacity: 1; }
+.copy-mail i { position: absolute; right: 0.62em; bottom: 100%; padding: 5px 10px 6px; border-radius: 4px; background: var(--milk); color: var(--night); font-style: normal; font-weight: 600; line-height: 1.2; opacity: 0; transform: translate(50%, 5px); transition: opacity 0.18s, transform 0.25s; pointer-events: none; }
+.copy-mail.is-copied i { opacity: 1; transform: translate(50%, 0); }
+@media (hover: hover) {
+  .copy-mail:hover span { border-bottom-color: currentColor; }
+  .copy-mail:hover .back { transform: translate(-1.3px, -1.3px); }
+  .copy-mail:hover .front { transform: translate(1.3px, 1.3px); }
+}
 
 /* ---------- reveal on scroll ---------- */
 

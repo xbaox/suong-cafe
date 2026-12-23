@@ -225,6 +225,42 @@
     input.min = d.toISOString().slice(0, 10);
   });
 
+  /* an email address copies itself: a mailto link on a computer only asks which app to open */
+  document.querySelectorAll("[data-copy]").forEach(function (button) {
+    var text = button.getAttribute("data-copy");
+    var label = button.querySelector("i");
+    var timer;
+    function done(ok) {
+      if (!ok) {
+        window.getSelection().selectAllChildren(button.querySelector("span"));
+        return;
+      }
+      label.textContent = "Copied";
+      button.classList.add("is-copied");
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        button.classList.remove("is-copied");
+        label.textContent = "";
+      }, 1900);
+    }
+    function byHand() {
+      var area = document.createElement("textarea");
+      area.value = text;
+      area.readOnly = true;
+      area.style.cssText = "position:fixed;top:0;opacity:0;font-size:16px";
+      document.body.appendChild(area);
+      area.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+      area.remove();
+      done(ok);
+    }
+    button.addEventListener("click", function () {
+      if (!navigator.clipboard) { byHand(); return; }
+      navigator.clipboard.writeText(text).then(function () { done(true); }, byHand);
+    });
+  });
+
   var year = document.querySelector("[data-year]");
   if (year) year.textContent = new Date().getFullYear();
 })();

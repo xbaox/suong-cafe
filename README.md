@@ -33,7 +33,11 @@ You send me your photos, menu and hours. I write the first draft of the text wit
 
 I'm Bao, I live in Toronto and I build websites and apps.
 
-**Email:** [zabaonguen03@gmail.com](mailto:zabaonguen03@gmail.com?subject=Website%20for%20my%20business). Tell me the name of your business and what you need, and I'll get back to you within a day.
+Tell me the name of your business and what you need, and I'll get back to you within a day. My email:
+
+```
+zabaonguen03@gmail.com
+```
 
 ---
 
